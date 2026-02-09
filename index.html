@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Prueba de Texto a Voz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 30px;
+    }
+
+    .box {
+      max-width: 600px;
+      margin: auto;
+      background: #020617;
+      padding: 24px;
+      border-radius: 10px;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .status {
+      font-size: 18px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .ok {
+      color: #22c55e;
+    }
+
+    .error {
+      color: #ef4444;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Prueba de Texto a Voz</h1>
+
+    <div id="status" class="status"></div>
+
+    <div id="tester" style="display:none;">
+      <textarea id="text">
+Hola, esta es una prueba de texto a voz desde el navegador del televisor.
+      </textarea>
+      <button onclick="speak()">Reproducir audio</button>
+    </div>
+  </div>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const testerEl = document.getElementById("tester");
+
+    if ("speechSynthesis" in window) {
+      statusEl.textContent = "✅ Este dispositivo SOPORTA texto a voz";
+      statusEl.classList.add("ok");
+      testerEl.style.display = "block";
+    } else {
+      statusEl.textContent = "❌ Este dispositivo NO soporta texto a voz";
+      statusEl.classList.add("error");
+    }
+
+    function speak() {
+      const text = document.getElementById("text").value;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "es-ES";
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+
+</body>
+
+</html>
